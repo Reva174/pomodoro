@@ -1,0 +1,42 @@
+/* Top control bar */
+.top-controls {
+  position: fixed;
+  top: 1.2rem;
+  display: flex;
+  gap: 1rem;
+  z-index: 10;
+}
+
+/* Shared toggle styles */
+.themes,
+.font-toggle {
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* Buttons */
+.themes button,
+.font-toggle button {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid rgba(0,0,0,0.08);
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: all 0.25s ease;
+}
+
+.themes button.active,
+.font-toggle button.active {
+  background: var(--accent);
+  color: white;
+  opacity: 1;
+}
+
+.themes button:hover,
+.font-toggle button:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}

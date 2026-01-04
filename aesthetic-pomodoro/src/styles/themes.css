@@ -1,0 +1,110 @@
+/* =========================
+   BASE / DEFAULT THEME
+========================= */
+
+:root {
+  --bg: radial-gradient(circle at top, #1a1a1d, #0b0b0d);
+  --card: rgba(255, 255, 255, 0.05);
+  --accent: #d16ba5;
+  --text: #e6e6e6;
+}
+
+/* Apply background globally */
+html {
+  background: var(--bg);
+  background-size: 200% 200%;
+  color: var(--text);
+  animation: bgShift 18s ease-in-out infinite;
+  transition: background 0.6s ease, color 0.4s ease;
+}
+
+/* =========================
+   MIDNIGHT ROSE
+========================= */
+
+html[data-theme="midnight-rose"] {
+  --bg: radial-gradient(
+    circle at top,
+    #2a0f14,
+    #0b0b0d,
+    #3a1419
+  );
+  --card: rgba(255, 255, 255, 0.06);
+  --accent: #8b2c2c;
+  --text: #f1eaea;
+  --grain-opacity: 0.18;
+  --vignette-opacity: 0.55;
+  --vignette-color: rgba(139, 44, 44, 0.55);
+}
+
+/* =========================
+   BLUE HOUR
+========================= */
+
+html[data-theme="blue-hour"] {
+  --bg: radial-gradient(
+    circle at top,
+    #0f1c2e,
+    #020409,
+    #1a2f4a
+  );
+  --card: rgba(255, 255, 255, 0.06);
+  --accent: #6fa3d1;
+  --text: #e4ecf4;
+  --grain-opacity: 0.18;
+  --vignette-opacity: 0.45;
+  --vignette-color: rgba(70, 110, 160, 0.45);
+}
+
+/* =========================
+   PAPER & WINE
+========================= */
+/* subtle gradient so animation still works */
+
+html[data-theme="paper-wine"] {
+  --bg: radial-gradient(
+    circle at top,
+    #f0e6da,
+    #e6dccf,
+    #ded2c3
+  );
+  --card: rgba(0, 0, 0, 0.08);
+  --accent: #6b1d1d;
+  --text: #1b1b1b;
+  --grain-opacity: 0.18;
+  --vignette-opacity: 0.25;
+  --vignette-color: rgba(107, 29, 29, 0.25);
+}
+
+/* =========================
+   BACKGROUND ANIMATION
+========================= */
+
+@keyframes bgShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+html::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 55%,
+      rgba(0, 0, 0, 0.35) 100%
+    );
+
+  opacity: var(--vignette-opacity, 0.45);
+}

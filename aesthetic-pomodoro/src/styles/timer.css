@@ -1,0 +1,91 @@
+.timer {
+  background: var(--card);
+  backdrop-filter: blur(14px);
+  padding: 3rem;
+  border-radius: 20px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.title {
+  font-family: "Playfair Display", serif;
+  margin-bottom: 1.5rem;
+}
+
+.modes button {
+  background: none;
+  border: none;
+  color: #aaa;
+  margin: 0 0.4rem;
+  cursor: pointer;
+}
+
+.modes .active {
+  color: var(--accent);
+}
+
+.clock {
+  font-size: 3.2rem;
+  margin: 2rem 0;
+}
+
+.controls button {
+  background: var(--accent);
+  border: none;
+  padding: 0.6rem 1.4rem;
+  margin: 0 0.4rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.controls button:last-child {
+  background: transparent;
+  border: 1px solid #555;
+  color: inherit;
+}
+
+.controls button:hover {
+  transform: scale(1.05);
+}
+
+.sessions {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  opacity: 0.5;
+}
+
+.timer {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+.timer-card {
+  position: relative;
+  background: var(--card);
+  border-radius: 20px;
+  backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 25px 60px rgba(0,0,0,0.35),
+    inset 0 0 0 1px rgba(255,255,255,0.08);
+
+  transition: box-shadow 0.4s ease, transform 0.3s ease;
+}
+
+.timer-card:hover {
+  transform: translateY(-2px);
+}
+
+.timer-card:focus-within {
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.45),
+    0 0 40px color-mix(in srgb, var(--accent) 35%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}

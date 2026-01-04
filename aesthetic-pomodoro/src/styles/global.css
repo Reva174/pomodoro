@@ -1,0 +1,89 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&family=JetBrains+Mono:wght@400&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.6s ease, color 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+/* Fonts */
+[data-font="serif"] {
+  font-family: "Playfair Display", serif;
+}
+
+[data-font="sans"] {
+  font-family: "Inter", sans-serif;
+}
+
+[data-font="mono"] {
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Subtle grain */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+html::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 0;
+
+  background-image:
+    repeating-radial-gradient(
+      circle at 30% 40%,
+      rgba(255,255,255,0.02) 0,
+      rgba(255,255,255,0.02) 1px,
+      transparent 2px
+    );
+
+  opacity: var(--grain-opacity, 0.15);
+  mix-blend-mode: overlay;
+
+  animation: grainDrift 18s steps(10) infinite;
+}
+
+@keyframes grainDrift {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-2%, 1%); }
+  50%  { transform: translate(1%, -2%); }
+  75%  { transform: translate(2%, 1%); }
+  100% { transform: translate(0, 0); }
+}
+
+html::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 55%,
+      var(--vignette-color, rgba(0,0,0,0.45)) 100%
+    );
+
+  opacity: var(--vignette-opacity, 0.45);
+}
+
